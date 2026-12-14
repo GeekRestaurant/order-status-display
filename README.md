@@ -1,2 +1,72 @@
-# order-status-display
-Public order status display board
+# Order Status Display
+
+A full-screen TV display for the restaurant system. It shows customer order numbers in three columns: **PAYMENT**, **PREPARING** and **READY**. The screen is public and read-only, so it needs no API key.
+
+## How it works
+
+- Calls `GET /api/v1/display/orders` every 4 seconds.
+- Puts each order number in the column named in its `column` field.
+- If a request fails, the last good data stays on screen. When the next request works, the screen updates again.
+- An order that is no longer in the data disappears from the screen.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Page structure: three columns |
+| `style.css` | Full-screen layout, large text, colour palette |
+| `logic.js` | Grouping orders by column and handling failed requests (no page code, so it can be tested) |
+| `app.js` | Polling and drawing the orders on the page |
+| `test.js` | Automated tests |
+
+## Requirements
+
+- Node.js 20 or newer (only for running the tests and the mock server)
+- A web browser
+
+## Run it
+
+1. Start the mock server from the Documentation repo:
+   ```
+   cd Documentation/mock-server
+   node mock-server.js
+   ```
+2. Open `index.html` in a browser (double-click it, or run `start index.html` on Windows).
+3. You should see A1001 under PAYMENT, A1002 and A1003 under PREPARING, and A1004 under READY.
+
+## Change the API address
+
+The base URL is one constant at the top of `app.js`:
+
+```js
+const BASE_URL = "http://localhost:3001";
+```
+
+Change only this line to switch from the mock server to the real system. The polling interval is `POLL_MS` in the same file.
+
+## Run the tests
+
+```
+node --test test.js
+```
+
+No installation is needed.
+
+## Test cases
+
+| # | Type | What it checks | Expected result |
+|---|---|---|---|
+| 1 | Positive | An order moves from PREPARING to READY | It leaves PREPARING and appears in READY |
+| 2 | Positive | A completed order is removed from the data | It disappears from the screen |
+| 3 | Negative | The request fails | The last good data stays on screen |
+| 4 | Positive | A request works after a failure | The screen updates with the new data |
+
+Manual check: stop the mock server with Ctrl + C. The orders stay on screen. Start it again and the display keeps working.
+
+## Colour palette
+
+Colours come from page 1 of the requirements PDF and are defined as variables at the top of `style.css`.
+
+## Known issues and bugs
+
+None found so far. Any difference between the mock server and `api/API-CONTRACT.md` is logged in the bug log.
