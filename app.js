@@ -9,39 +9,31 @@ const LISTS = {
   READY: document.getElementById("list-ready"),
 };
 
-// Draw the orders on screen
-function render(orders) {
-  // Empty all three columns first
-  Object.values(LISTS).forEach((list) => (list.innerHTML = ""));
+// The last data that loaded successfully
+let lastGood = { PAYMENT: [], PREPARING: [], READY: [] };
 
-  orders.forEach((order) => {
-    const list = LISTS[order.column];
-    if (!list) return; // ignore a column we don't know
-
-    const box = document.createElement("div");
-    box.className = "order";
-    box.textContent = order.order_no;
-    list.appendChild(box);
+// Draw the grouped orders on screen
+function render(groups) {
+  Object.keys(LISTS).forEach((column) => {
+    const list = LISTS[column];
+    list.innerHTML = "";
+    groups[column].forEach((orderNo) => {
+      const box = document.createElement("div");
+      box.className = "order";
+      box.textContent = orderNo;
+      list.appendChild(box);
+    });
   });
 }
 
-// Ask the API for the orders
-async function fetchOrders() {
-  try {
-    const response = await fetch(`${BASE_URL}/api/v1/display/orders`);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const body = await response.json();
-    if (!Array.isArray(body.data)) {
-      throw new Error("Unexpected response shape");
-    }
-    render(body.data);
-  } catch (error) {
-    // Do NOT touch the screen: the last good data stays visible
-    console.warn("Fetch failed, keeping last data:", error.message);
-  }
+// Fetch, keep the last good data if it fails, then draw
+async function refresh() {
+  lastGood = await loadOrders(
+    () => fetch(`${BASE_URL}/api/v1/display/orders`),
+    lastGood
+  );
+  render(lastGood);
 }
 
-fetchOrders(); // load once immediately
-setInterval(fetchOrders, POLL_MS); // then repeat
+refresh(); // load once immediately
+setInterval(refresh, POLL_MS); // then repeat
