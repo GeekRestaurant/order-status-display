@@ -5,11 +5,14 @@
 }
 
 :root {
-  --bg: #1a1a1a;
-  --text: #ffffff;
-  --payment: #f5a623;
-  --preparing: #4a90d9;
-  --ready: #2ecc71;
+  --bg: #0b0b0b;
+  --text: #f5f0e8;
+  --panel: #1c1c1c;
+  --order: #2a2a2a;
+  --payment: #ffb326;
+  --preparing: #ee6d1c;
+  --ready: #f5f0e8;
+  --heading-text: #0b0b0b;
 }
 
 body {
@@ -31,7 +34,7 @@ body {
 .column {
   display: flex;
   flex-direction: column;
-  background: #262626;
+  background: var(--panel);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -40,7 +43,7 @@ body {
   text-align: center;
   font-size: 3rem;
   padding: 20px;
-  color: #000;
+  color: var(--heading-text);
 }
 
 #col-payment h2 { background: var(--payment); }
@@ -59,7 +62,7 @@ body {
   font-size: 4rem;
   font-weight: bold;
   text-align: center;
-  background: #333;
+  background: var(--order);
   border-radius: 10px;
   padding: 12px;
 }
