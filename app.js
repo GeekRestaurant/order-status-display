@@ -1,39 +1,49 @@
-// One constant for the base URL, so we can switch to the real system at the meetup
 const BASE_URL = "http://localhost:3001";
-const POLL_MS = 4000; // poll every 4 seconds
+const POLL_MS = 4000;
 
-// Which list on the page belongs to which column
 const LISTS = {
   PAYMENT: document.getElementById("list-payment"),
   PREPARING: document.getElementById("list-preparing"),
   READY: document.getElementById("list-ready"),
 };
+const statusBar = document.getElementById("status");
 
-// The last data that loaded successfully
 let lastGood = { PAYMENT: [], PREPARING: [], READY: [] };
+let firstLoad = true;
 
-// Draw the grouped orders on screen
-function render(groups) {
+function render(groups, newReady) {
   Object.keys(LISTS).forEach((column) => {
     const list = LISTS[column];
+    const count = groups[column].length;
     list.innerHTML = "";
+
+    // Makes your "busy" and "packed" CSS rules actually work
+    list.dataset.density = count >= 10 ? "packed" : count >= 6 ? "busy" : "normal";
+
+
     groups[column].forEach((orderNo) => {
       const box = document.createElement("div");
       box.className = "order";
+      if (column === "READY" && newReady.includes(orderNo)) {
+            box.classList.add("just-ready");
+      }
       box.textContent = orderNo;
       list.appendChild(box);
     });
   });
 }
 
-// Fetch, keep the last good data if it fails, then draw
 async function refresh() {
-  lastGood = await loadOrders(
+  const result = await loadOrdersStatus(
     () => fetch(`${BASE_URL}/api/v1/display/orders`),
     lastGood
   );
-  render(lastGood);
+  const newReady = firstLoad ? [] : findNewReady(lastGood, result.groups);
+  lastGood = result.groups;
+  if (result.ok) firstLoad = false;
+  render(lastGood, newReady);
+  statusBar.hidden = result.ok;
 }
 
-refresh(); // load once immediately
-setInterval(refresh, POLL_MS); // then repeat
+refresh();
+setInterval(refresh, POLL_MS);
