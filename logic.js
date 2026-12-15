@@ -11,20 +11,32 @@ function groupOrders(orders) {
   return groups;
 }
 
-// Decide what to show: new data if the request worked, old data if it failed
-async function loadOrders(fetchFn, lastGood) {
+// Fetch orders. Returns the groups AND whether the request worked.
+// If it failed, we return the last good data and ok = false.
+async function loadOrdersStatus(fetchFn, lastGood) {
   try {
     const response = await fetchFn();
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const body = await response.json();
     if (!Array.isArray(body.data)) throw new Error("Unexpected response shape");
-    return groupOrders(body.data);
+    return { groups: groupOrders(body.data), ok: true };
   } catch (error) {
-    return lastGood; // keep the last data on screen
+    return { groups: lastGood, ok: false };
   }
+}
+
+// Same as before, kept so the old tests still work
+async function loadOrders(fetchFn, lastGood) {
+  const result = await loadOrdersStatus(fetchFn, lastGood);
+  return result.groups;
+}
+
+// Which orders are in READY now but were not in READY before?
+function findNewReady(previous, current) {
+  return current.READY.filter((orderNo) => !previous.READY.includes(orderNo));
 }
 
 // Lets Node import these functions; the browser ignores this part
 if (typeof module !== "undefined") {
-  module.exports = { groupOrders, loadOrders };
+  module.exports = { groupOrders, loadOrders, loadOrdersStatus, findNewReady };
 }
