@@ -60,7 +60,6 @@ No installation is needed.
 | 2 | Positive | A completed order is removed from the data | It disappears from the screen |
 | 3 | Negative | The request fails | The last good data stays on screen |
 | 4 | Positive | A request works after a failure | The screen updates with the new data |
-
 | 5 | Negative | A request fails and the app reports it | `ok = false`, last data kept, Reconnecting badge shows |
 | 6 | Positive | A request works | `ok = true`, new data shown, badge hidden |
 | 7 | Positive | An order newly enters READY | It is highlighted with a pulse |
@@ -69,10 +68,38 @@ No installation is needed.
 
 Manual check: stop the mock server with Ctrl + C. The orders stay on screen. Start it again and the display keeps working.
 
+## Features
+
+- If the server cannot be reached, the last orders stay on screen and a "Reconnecting..." badge appears. It disappears when the server is back.
+- A newly READY order pulses to attract attention.
+- Cards shrink and use more columns when there are many orders.
+
+## Stop it
+
+Click the server terminal and press Ctrl + C.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| "Reconnecting..." never goes away | The API is not reachable. Check that the server is running and `BASE_URL` is correct. |
+| Columns are empty | Press F12 and look for red errors in the Console tab. |
+| Console shows a CORS error | Ask the Kong member to enable CORS, or open the page with Live Server. |
+
+## Security notes
+
+- The page is read-only: it only sends GET requests and has no buttons or inputs.
+- It shows public order numbers only, with no names, items or prices.
+- No passwords or keys are stored in this project.
+
 ## Colour palette
 
  Colours follow the Grazia kiosk design (Deep Wine, Midnight Black, Antique Gold, Dark Espresso, Warm Champagne). They are defined as variables at the top of style.css.
 
 ## Known issues and bugs
 
-None found so far. Any difference between the mock server and `api/API-CONTRACT.md` is logged in the bug log.
+| ID | Problem | Cause | Fix | Result |
+|---|---|---|---|---|
+| BUG-001 | "Nothing yet, darling" did not show in an empty column | `app.js` added a "No orders" element, so the list was no longer empty and the CSS `:empty` rule could not apply | Removed that code from `app.js` | Fixed |
+
+Any difference between the mock server and `api/API-CONTRACT.md` is logged here too.
