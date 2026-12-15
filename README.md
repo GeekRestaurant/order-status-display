@@ -65,7 +65,7 @@ Manual check: stop the mock server with Ctrl + C. The orders stay on screen. Sta
 
 ## Colour palette
 
-Colours come from page 1 of the requirements PDF and are defined as variables at the top of `style.css`.
+Colours follow the Grazia kiosk design (Deep Wine, Midnight Black, Antique Gold, Dark Espresso, Warm Champagne). They are defined as variables at the top of `style.css`.
 
 ## Known issues and bugs
 
