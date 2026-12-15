@@ -5,64 +5,165 @@
 }
 
 :root {
-  --bg: #0b0b0b;
-  --text: #f5f0e8;
-  --panel: #1c1c1c;
-  --order: #2a2a2a;
-  --payment: #ffb326;
-  --preparing: #ee6d1c;
-  --ready: #f5f0e8;
-  --heading-text: #0b0b0b;
+  --wine: #3b0a12;
+  --midnight: #050505;
+  --gold: #c28039;
+  --gold-light: #e8c27a;
+  --espresso: #1a1210;
+  --champagne: #efe5d2;
+  --gold-line: rgba(194, 128, 57, 0.45);
+
+  --gold-gradient: linear-gradient(135deg, #8a5a22 0%, #e8c27a 45%, #c28039 70%, #8a5a22 100%);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", "Brush Script MT", cursive;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
   height: 100vh;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at top, var(--wine) 0%, #160306 55%, var(--midnight) 100%);
+  color: var(--champagne);
+  font-family: var(--font-body);
 }
 
+/* Top bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 40px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.logo-text {
+  color: var(--gold-light);
+  font-family: var(--font-script);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.tagline {
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* Board */
 .board {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 16px;
-  height: 100vh;
-  padding: 16px;
+  gap: 28px;
+  padding: 28px 40px 36px;
 }
 
 .column {
   display: flex;
   flex-direction: column;
-  background: var(--panel);
-  border-radius: 12px;
+  min-height: 0;
+  background: linear-gradient(180deg, #1f1613 0%, var(--espresso) 100%);
+  border: 1px solid var(--gold-line);
+  border-radius: 18px;
   overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(232, 194, 122, 0.08);
 }
 
+#col-ready {
+  border-color: var(--gold);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(194, 128, 57, 0.25);
+}
+
+/* Centered headings with a gold line underneath */
 .column h2 {
+  position: relative;
+  padding: 28px 16px 24px;
   text-align: center;
-  font-size: 3rem;
-  padding: 20px;
-  color: var(--heading-text);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.2vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-#col-payment h2 { background: var(--payment); }
-#col-preparing h2 { background: var(--preparing); }
-#col-ready h2 { background: var(--ready); }
+.column h2::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
 
+/* Orders */
 .orders {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  gap: 18px;
+  padding: 26px;
   overflow-y: auto;
 }
 
 .order {
-  font-size: 4rem;
-  font-weight: bold;
+  padding: 10px 16px;
   text-align: center;
-  background: var(--order);
-  border-radius: 10px;
-  padding: 12px;
+  background: linear-gradient(180deg, #0c0908, var(--midnight));
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  color: var(--champagne);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 18px rgba(194, 128, 57, 0.18);
+}
+
+/* READY orders: solid gold, the most eye-catching */
+#col-ready .order {
+  background: var(--gold-gradient);
+  border-color: var(--gold-light);
+  color: var(--midnight);
+  box-shadow: 0 0 24px rgba(232, 194, 122, 0.35);
+}
+
+/* Empty column message */
+.orders:empty::after {
+  content: "Nothing yet, darling";
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--champagne);
+  opacity: 0.55;
+  font-size: 1.7rem;
+  font-style: italic;
+  font-weight: 500;
 }
