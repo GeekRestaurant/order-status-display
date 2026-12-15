@@ -61,11 +61,17 @@ No installation is needed.
 | 3 | Negative | The request fails | The last good data stays on screen |
 | 4 | Positive | A request works after a failure | The screen updates with the new data |
 
+| 5 | Negative | A request fails and the app reports it | `ok = false`, last data kept, Reconnecting badge shows |
+| 6 | Positive | A request works | `ok = true`, new data shown, badge hidden |
+| 7 | Positive | An order newly enters READY | It is highlighted with a pulse |
+| 8 | Positive | READY did not change | Nothing is highlighted |
+| 9 | Negative | The server answers with HTTP 500 | The last good data stays on screen |
+
 Manual check: stop the mock server with Ctrl + C. The orders stay on screen. Start it again and the display keeps working.
 
 ## Colour palette
 
-Colours follow the Grazia kiosk design (Deep Wine, Midnight Black, Antique Gold, Dark Espresso, Warm Champagne). They are defined as variables at the top of `style.css`.
+ Colours follow the Grazia kiosk design (Deep Wine, Midnight Black, Antique Gold, Dark Espresso, Warm Champagne). They are defined as variables at the top of style.css.
 
 ## Known issues and bugs
 
