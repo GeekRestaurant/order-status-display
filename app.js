@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3001";
+const BASE_URL = "http://" + window.location.hostname + ":8000";
 const POLL_MS = 4000;
 
 const LISTS = {
